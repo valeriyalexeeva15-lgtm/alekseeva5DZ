@@ -2,11 +2,19 @@
 {
     internal class Program
     {
-        static double Add(double a, double b) => a + b;
-        static double Subtract(double a, double b) => a - b;
-        static double Multiply(double a, double b) => a * b;
-        static double Divide(double a, double b) => a / b;
-        
+        static bool IsPrime(int n)
+        {
+            if (n < 2) return false;
+            for (int i = 2; i * i <= n; i++)
+                if (n % i == 0) return false;
+            return true;
+        }
+        static void PrintPrimesUpTo(int n)
+        {
+            for (int i = 2; i <= n; i++)
+                if (IsPrime(i))
+                    Console.Write(i + " ");
+        }
         static void Main(string[] args)
         {
             //1 задание
@@ -46,31 +54,32 @@
             //int[] reversed = ReverseArray(nums);
             //Console.WriteLine(string.Join(", ", reversed));
             //11
-            Console.WriteLine("1. Сложение");
-            Console.WriteLine("2. Вычитание");
-            Console.WriteLine("3. Умножение");
-            Console.WriteLine("4. Деление");
-            Console.Write("Выберите операцию: ");
+            //Console.WriteLine("1. Сложение");
+            //Console.WriteLine("2. Вычитание");
+            //Console.WriteLine("3. Умножение");
+            //Console.WriteLine("4. Деление");
+            //Console.Write("Выберите операцию: ");
 
-            int choice = int.Parse(Console.ReadLine() ?? "0");
-            Console.Write("Введите первое число: ");
-            double num1 = double.Parse(Console.ReadLine() ?? "0");
-            Console.Write("Введите второе число: ");
-            double num2 = double.Parse(Console.ReadLine() ?? "0");
+            //int choice = int.Parse(Console.ReadLine() ?? "0");
+            //Console.Write("Введите первое число: ");
+            //double num1 = double.Parse(Console.ReadLine() ?? "0");
+            //Console.Write("Введите второе число: ");
+            //double num2 = double.Parse(Console.ReadLine() ?? "0");
 
-            double result = 0;
-            switch (choice)
-            {
-                case 1: result = Add(num1, num2); break;
-                case 2: result = Subtract(num1, num2); break;
-                case 3: result = Multiply(num1, num2); break;
-                case 4: result = Divide(num1, num2); break;
-                default:
-                    Console.WriteLine("Неверный выбор.");
-                    return;
-            }
-            Console.WriteLine($"Результат: {result}");
-
+            //double result = 0;
+            //switch (choice)
+            //{
+            //    case 1: result = Add(num1, num2); break;
+            //    case 2: result = Subtract(num1, num2); break;
+            //    case 3: result = Multiply(num1, num2); break;
+            //    case 4: result = Divide(num1, num2); break;
+            //    default:
+            //        Console.WriteLine("Неверный выбор.");
+            //        return;
+            //}
+            //Console.WriteLine($"Результат: {result}");
+            //12 задание
+            PrintPrimesUpTo(14);
         }
     }
 }
