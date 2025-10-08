@@ -2,6 +2,10 @@
 {
     internal class Program
     {
+        static void GreetUser(string name)
+        {
+            Console.WriteLine($"Привет, {name}! Добро пожаловать в программу!");
+        }
         static void Main(string[] args)
         {
             //1 задание
@@ -15,7 +19,9 @@
             //void PrintNumber(int number)
             //5 вопрос
             //PrintMessage('Hello, World!')
-            
+            //2 задание
+            GreetUser("Лера");
+
 
         }
     }
