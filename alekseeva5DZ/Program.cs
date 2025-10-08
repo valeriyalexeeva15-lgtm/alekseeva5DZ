@@ -2,13 +2,11 @@
 {
     internal class Program
     {
-        static int[] ReverseArray(int[] array)
-        {
-            int[] reversed = new int[array.Length];
-            for (int i = 0; i < array.Length; i++)
-                reversed[i] = array[array.Length - 1 - i];
-            return reversed;
-        }
+        static double Add(double a, double b) => a + b;
+        static double Subtract(double a, double b) => a - b;
+        static double Multiply(double a, double b) => a * b;
+        static double Divide(double a, double b) => a / b;
+        
         static void Main(string[] args)
         {
             //1 задание
@@ -44,11 +42,34 @@
             //Console.WriteLine(IsPalindrome("программист")); 
             //Console.WriteLine(IsPalindrome("казак"));
             //10
-            int[] nums = { 1, 2, 3, 4, 5 };
-            int[] reversed = ReverseArray(nums);
-            Console.WriteLine(string.Join(", ", reversed));
+            //int[] nums = { 1, 2, 3, 4, 5 };
+            //int[] reversed = ReverseArray(nums);
+            //Console.WriteLine(string.Join(", ", reversed));
+            //11
+            Console.WriteLine("1. Сложение");
+            Console.WriteLine("2. Вычитание");
+            Console.WriteLine("3. Умножение");
+            Console.WriteLine("4. Деление");
+            Console.Write("Выберите операцию: ");
 
+            int choice = int.Parse(Console.ReadLine() ?? "0");
+            Console.Write("Введите первое число: ");
+            double num1 = double.Parse(Console.ReadLine() ?? "0");
+            Console.Write("Введите второе число: ");
+            double num2 = double.Parse(Console.ReadLine() ?? "0");
 
+            double result = 0;
+            switch (choice)
+            {
+                case 1: result = Add(num1, num2); break;
+                case 2: result = Subtract(num1, num2); break;
+                case 3: result = Multiply(num1, num2); break;
+                case 4: result = Divide(num1, num2); break;
+                default:
+                    Console.WriteLine("Неверный выбор.");
+                    return;
+            }
+            Console.WriteLine($"Результат: {result}");
 
         }
     }
