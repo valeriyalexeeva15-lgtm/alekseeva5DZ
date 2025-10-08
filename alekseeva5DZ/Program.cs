@@ -2,15 +2,16 @@
 {
     internal class Program
     {
-        static int CountVowels(string text)
+        static string GeneratePassword(int length)
         {
-            int count = 0;
-            string vowels = "aeiou";
+            string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZабвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ0123456789";
+            Random random = new Random();
+            string password = "";
 
-            for (int i = 0; i < text.Length; i++)
-                if (vowels.Contains(text[i])) count++;
+            for (int i = 0; i < length; i++)
+                password += chars[random.Next(chars.Length)];
 
-            return count;
+            return password;
         }
         static void Main(string[] args)
         {
@@ -40,7 +41,9 @@
             //Console.WriteLine(ConvertCelsiusToFahrenheit(0));
             //Console.WriteLine(ConvertCelsiusToFahrenheit(100));
             //7
-            Console.WriteLine(CountVowels("soul"));
+            //Console.WriteLine(CountVowels("soul"));
+            //8
+            Console.WriteLine(GeneratePassword(12));
 
         }
     }
