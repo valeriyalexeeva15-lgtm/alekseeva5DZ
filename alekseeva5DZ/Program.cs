@@ -2,9 +2,9 @@
 {
     internal class Program
     {
-        static void GreetUser(string name)
+        static int AddNumbers(int a,int b)
         {
-            Console.WriteLine($"Привет, {name}! Добро пожаловать в программу!");
+            return a + b;
         }
         static void Main(string[] args)
         {
@@ -20,7 +20,10 @@
             //5 вопрос
             //PrintMessage('Hello, World!')
             //2 задание
-            GreetUser("Лера");
+            //GreetUser("Лера");
+            //3 задание
+            int result = AddNumbers(2,6);
+            Console.WriteLine(result);
 
 
         }
