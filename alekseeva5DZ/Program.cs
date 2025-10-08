@@ -2,9 +2,12 @@
 {
     internal class Program
     {
-        static bool IsEven(int number)
+        static int FindMax(int[] numbers)
         {
-            return number % 2 == 0;
+            int max = numbers[0];
+            foreach (int n in numbers) 
+                if (n > max) max = n;
+            return max;
         }
         static void Main(string[] args)
         {
@@ -25,10 +28,15 @@
             //int result = AddNumbers(2,6);
             //Console.WriteLine(result);
             //4 задание
-            Console.WriteLine(IsEven(5)); 
-            Console.WriteLine(IsEven(2));
-
-
+            //Console.WriteLine(IsEven(5)); 
+            //Console.WriteLine(IsEven(2));
+            //5 задание
+            int[] nums = { 1, 5, 3, 9, 2 };
+            Console.WriteLine(FindMax(nums));
         }
     }
 }
+
+        
+    
+
