@@ -2,12 +2,12 @@
 {
     internal class Program
     {
-        static bool IsPalindrome(string text)
+        static int[] ReverseArray(int[] array)
         {
-            for (int i = 0; i < text.Length / 2; i++)
-                if (text[i] != text[text.Length - 1 - i])
-                    return false;
-            return true;
+            int[] reversed = new int[array.Length];
+            for (int i = 0; i < array.Length; i++)
+                reversed[i] = array[array.Length - 1 - i];
+            return reversed;
         }
         static void Main(string[] args)
         {
@@ -41,8 +41,14 @@
             //8 задание
             //Console.WriteLine(GeneratePassword(12));
             //9 задание
-            Console.WriteLine(IsPalindrome("программист")); 
-            Console.WriteLine(IsPalindrome("казак"));
+            //Console.WriteLine(IsPalindrome("программист")); 
+            //Console.WriteLine(IsPalindrome("казак"));
+            //10
+            int[] nums = { 1, 2, 3, 4, 5 };
+            int[] reversed = ReverseArray(nums);
+            Console.WriteLine(string.Join(", ", reversed));
+
+
 
         }
     }
