@@ -2,16 +2,12 @@
 {
     internal class Program
     {
-        static string GeneratePassword(int length)
+        static bool IsPalindrome(string text)
         {
-            string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZабвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ0123456789";
-            Random random = new Random();
-            string password = "";
-
-            for (int i = 0; i < length; i++)
-                password += chars[random.Next(chars.Length)];
-
-            return password;
+            for (int i = 0; i < text.Length / 2; i++)
+                if (text[i] != text[text.Length - 1 - i])
+                    return false;
+            return true;
         }
         static void Main(string[] args)
         {
@@ -40,10 +36,13 @@
             //6 задание
             //Console.WriteLine(ConvertCelsiusToFahrenheit(0));
             //Console.WriteLine(ConvertCelsiusToFahrenheit(100));
-            //7
+            //7 задание
             //Console.WriteLine(CountVowels("soul"));
-            //8
-            Console.WriteLine(GeneratePassword(12));
+            //8 задание
+            //Console.WriteLine(GeneratePassword(12));
+            //9 задание
+            Console.WriteLine(IsPalindrome("программист")); 
+            Console.WriteLine(IsPalindrome("казак"));
 
         }
     }
