@@ -2,9 +2,15 @@
 {
     internal class Program
     {
-        static double ConvertCelsiusToFahrenheit(double celsius)
+        static int CountVowels(string text)
         {
-            return celsius * 9 / 5 + 32;
+            int count = 0;
+            string vowels = "aeiou";
+
+            for (int i = 0; i < text.Length; i++)
+                if (vowels.Contains(text[i])) count++;
+
+            return count;
         }
         static void Main(string[] args)
         {
@@ -31,8 +37,10 @@
             //int[] nums = { 1, 5, 3, 9, 2 };
             //Console.WriteLine(FindMax(nums));
             //6 задание
-            Console.WriteLine(ConvertCelsiusToFahrenheit(0));
-            Console.WriteLine(ConvertCelsiusToFahrenheit(100));
+            //Console.WriteLine(ConvertCelsiusToFahrenheit(0));
+            //Console.WriteLine(ConvertCelsiusToFahrenheit(100));
+            //7
+            Console.WriteLine(CountVowels("soul"));
 
         }
     }
