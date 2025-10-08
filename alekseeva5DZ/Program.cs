@@ -2,12 +2,9 @@
 {
     internal class Program
     {
-        static int FindMax(int[] numbers)
+        static double ConvertCelsiusToFahrenheit(double celsius)
         {
-            int max = numbers[0];
-            foreach (int n in numbers) 
-                if (n > max) max = n;
-            return max;
+            return celsius * 9 / 5 + 32;
         }
         static void Main(string[] args)
         {
@@ -31,8 +28,12 @@
             //Console.WriteLine(IsEven(5)); 
             //Console.WriteLine(IsEven(2));
             //5 задание
-            int[] nums = { 1, 5, 3, 9, 2 };
-            Console.WriteLine(FindMax(nums));
+            //int[] nums = { 1, 5, 3, 9, 2 };
+            //Console.WriteLine(FindMax(nums));
+            //6 задание
+            Console.WriteLine(ConvertCelsiusToFahrenheit(0));
+            Console.WriteLine(ConvertCelsiusToFahrenheit(100));
+
         }
     }
 }
